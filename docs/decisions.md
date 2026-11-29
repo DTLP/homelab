@@ -237,12 +237,13 @@ Terraform is unavailable when work must happen.
 
 ### Pin images by digest
 
-**Decision.** Reference container images by digest, with a `# vX.Y.Z` comment
-naming the version.
+**Decision.** Reference container images by digest. Add a `# vX.Y.Z` comment
+only when the reference does not already carry the version in its tag.
 
 **Why.** Tags move and digests do not, so the cluster runs exactly the image
-that was tested. The comment keeps the version readable without trusting the
-tag.
+that was tested. A version tag next to the digest already names the version, so
+a comment repeating it adds nothing to keep up to date. A digest-only reference,
+or one with a non-version tag, still needs the comment to be readable.
 
 **Tradeoff.** Re-rendering an upstream chart brings its tags back, so pin the
 digests again after a re-render.
