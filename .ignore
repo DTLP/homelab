@@ -1,0 +1,13 @@
+# Secret material and generated state, kept out of ripgrep and agent search
+# results. Everything here is decrypted into the working tree by git filters or
+# written by Terraform, so a careless search would print it. See AGENTS.md.
+secrets/
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+.strongbox_identity
+.strongbox_keyring
+*.pem
+*.key
+*.agekey
