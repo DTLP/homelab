@@ -153,6 +153,10 @@ These apply to every component, not just Kubernetes.
 
 - **Read the changelog first.** Record breaking changes before anything else,
   then improvements and new features, then suggest changes the upgrade enables.
+- **Say briefly what the bump brings.** Every upgrade summary opens with a few
+  lines the user can skim: security fixes, bugfixes and new features, one line
+  per category with the headline items. Keep it short — the user will ask for
+  detail on anything interesting. Do not paste changelogs.
 - **Suggest new features, don't adopt them.** If the release includes something
   that fits this cluster, mention one or two as optional follow-ups, for example
   "Kubernetes now has X; it could replace Y here. Want to try it separately?"
@@ -173,8 +177,9 @@ These apply to every component, not just Kubernetes.
 
 ## Output
 
-Return a concise summary: what changes, breaking or important notes, any
-missing required changes, and the test steps taken (or a test plan if not yet
-run). Flag anything that should not be merged or applied without manual
+Return a concise summary: what changes, a brief description of what the bump
+brings (security fixes, bugfixes, new features), breaking or important notes,
+any missing required changes, and the test steps taken (or a test plan if not
+yet run). Flag anything that should not be merged or applied without manual
 attention. Optionally, mention one or two features the upgrade enables, marked
 as follow-ups rather than part of this change.
