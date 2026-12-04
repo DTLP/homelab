@@ -7,6 +7,9 @@ spec:
     name: letsencrypt
     kind: ClusterIssuer
   secretName: dtlp-cc-wildcard-cert
+  privateKey:
+    algorithm: ECDSA
+    size: 384
   commonName: "*.dtlp.cc"
   dnsNames:
     - "*.dtlp.cc"
