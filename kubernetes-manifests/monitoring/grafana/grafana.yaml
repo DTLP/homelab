@@ -28,10 +28,7 @@ spec:
               protocol: TCP
           env:
             - name: GF_SECURITY_ADMIN_USER
-              valueFrom:
-                secretKeyRef:
-                  name: grafana
-                  key: admin-user
+              value: admin
             - name: GF_SECURITY_ADMIN_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -53,7 +50,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: grafana
-                  key: authelia-client-secret
+                  key: authentik-client-secret
           resources:
             requests:
               cpu: 100m
@@ -97,10 +94,7 @@ spec:
           command: ["bash", "/scripts/provision.sh"]
           env:
             - name: GF_SECURITY_ADMIN_USER
-              valueFrom:
-                secretKeyRef:
-                  name: grafana
-                  key: admin-user
+              value: admin
             - name: GF_SECURITY_ADMIN_PASSWORD
               valueFrom:
                 secretKeyRef:
