@@ -18,6 +18,7 @@ spec:
             - --exclude-domains=tls-cert-loader.dtlp.cc
             - --log-level=error
             - --policy=upsert-only
+            - --enable-legacy-annotation-prefix
             - --provider=cloudflare
             - --publish-internal-services
             - --registry=txt
