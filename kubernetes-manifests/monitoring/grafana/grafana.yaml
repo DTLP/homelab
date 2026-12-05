@@ -47,6 +47,13 @@ spec:
               value: /etc/grafana/provisioning
             - name: GF_SERVER_ROOT_URL
               value: https://grafana.dtlp.cc
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_ID
+              value: grafana
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: grafana
+                  key: authelia-client-secret
           resources:
             requests:
               cpu: 100m
