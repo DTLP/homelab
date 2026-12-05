@@ -18,10 +18,10 @@ groups:
           impact: "Performance degradation and potential service interruption."
           action: "Investigate memory usage with `top` or `htop`. Consider increasing memory resources or optimizing memory usage."
       - alert: HighDiskUsage
-        expr: (node_filesystem_size_bytes - node_filesystem_free_bytes) / node_filesystem_size_bytes > 0.8
+        expr: max by (instance, device) ((node_filesystem_size_bytes - node_filesystem_free_bytes) / node_filesystem_size_bytes) > 0.8
         for: 10m
         annotations:
-          summary: "High disk usage on {{ $labels.instance }}"
+          summary: "High disk usage on {{ $labels.instance }} ({{ $labels.device }})"
           description: "Disk usage exceeds 80% on the node."
           impact: "High disk usage can lead to performance degradation and potential data loss."
           action: "Investigate disk usage with `df` or `du`. Clear unnecessary files or expand disk capacity."
