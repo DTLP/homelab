@@ -19,6 +19,7 @@ spec:
 
   sourceNamespaces:
     - argocd
+    - auth
     - certs
     - flux-system
     - git
@@ -32,6 +33,8 @@ spec:
 
   destinations:
     - namespace: argocd
+      name: in-cluster
+    - namespace: auth
       name: in-cluster
     - namespace: certs
       name: in-cluster
