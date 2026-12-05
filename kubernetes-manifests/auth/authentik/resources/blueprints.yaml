@@ -2,6 +2,25 @@ version: 1
 metadata:
   name: dl-user
 entries:
+  - model: authentik_core.group
+    identifiers:
+      name: homelab-admins
+    attrs:
+      name: homelab-admins
+      is_superuser: false
+  - model: authentik_core.user
+    identifiers:
+      username: dl
+    attrs:
+      username: dl
+      name: dl
+      email: dl@dtlp.cc
+      is_active: true
+      is_superuser: false
+      groups:
+        - !Find [authentik_core.group, [name, homelab-admins]]
+      password: !Env HOMELAB_ADMIN_PASSWORD
+    state: created
   - model: authentik_providers_oauth2.oauth2provider
     identifiers:
       name: Grafana
