@@ -528,3 +528,24 @@ meaningful if that controller is scaled.
 this size.
 
 **Revisit if.** A workload gains replicas or an uptime requirement.
+
+### Never rotate the etcd encryption key by regenerating
+
+**Decision.** Treat the apiserver's etcd encryption key name and value as
+cluster state. `talos/Makefile` rewrites the key name to `key2` after
+`talhelper genconfig`; keep that rewrite until Talos or talhelper preserves the
+name itself.
+
+**Why.** A regenerated machine config was applied to `master-0` with the key
+renamed from `key2` to `key1`. The key value was unchanged, but the name is
+part of every stored envelope, so the apiserver could not decrypt 42 Secrets.
+Running pods kept their loaded values; new reads and restarted pods failed.
+Renaming the key back fixed every Secret without data loss.
+
+**Tradeoff.** The generated config is not the source of truth for this field. A
+future key rotation must configure both names deliberately, with the new key
+first and the old key second, rewrite the Secrets, and then drop the old key.
+Do not regenerate and apply and expect it to work.
+
+**Revisit if.** A Talos or talhelper upgrade preserves the key name, in which
+case remove the rewrite and this entry.

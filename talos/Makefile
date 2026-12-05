@@ -25,6 +25,9 @@ help:
 
 genconfig:
 	@talhelper genconfig
+	@# The cluster's etcd encryption key is named key2, but talhelper emits
+	@# key1. Applying key1 leaves every existing Secret undecryptable.
+	@sed -i 's/name: key1/name: key2/' clusterconfig/homelab-master-0.yaml
 
 apply-config:
 	@[ -z "$(NODE)" ] || echo "==> applying to node $(NODE) only"; \
