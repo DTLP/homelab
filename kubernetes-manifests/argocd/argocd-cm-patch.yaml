@@ -34,3 +34,13 @@ data:
     hs.status = "Progressing"
     hs.message = "Waiting for certificate"
     return hs
+
+  oidc.config: |
+    name: authentik
+    issuer: https://auth.dtlp.cc/application/o/argocd/
+    clientID: argocd
+    clientSecret: $oidc.authentik.clientSecret
+    requestedScopes:
+      - openid
+      - profile
+      - email

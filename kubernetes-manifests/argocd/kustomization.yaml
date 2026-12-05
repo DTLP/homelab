@@ -13,6 +13,7 @@ resources:
 
 patches:
   - path: argocd-cm-patch.yaml
+  - path: argocd-rbac-cm-patch.yaml
   - path: argocd-cmd-params-cm-patch.yaml
   - path: argocd-server-svc-patch.yaml
   - path: argocd-repo-server-patch.yaml
@@ -77,6 +78,12 @@ patches:
   - path: resources-patch.yaml
 
 secretGenerator:
+  - name: argocd-secret
+    behavior: merge
+    files:
+      - secrets/oidc.authentik.clientSecret
+    options:
+      disableNameSuffixHash: true
   - files:
       - sshPrivateKey=secrets/github-ssh-key
     literals:
