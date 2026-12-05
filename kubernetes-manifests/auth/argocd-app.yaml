@@ -11,6 +11,12 @@ spec:
   destination:
     name: in-cluster
     namespace: auth
+  ignoreDifferences:
+    - group: apps
+      kind: StatefulSet
+      name: authentik-postgresql
+      jqPathExpressions:
+        - .spec.volumeClaimTemplates
   syncPolicy:
     automated:
       prune: true
