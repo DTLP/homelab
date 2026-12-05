@@ -16,14 +16,14 @@ configMapGenerator:
 secretGenerator:
   - name: authelia-secrets
     files:
-      - secrets/session_secret
-      - secrets/storage_encryption_key
-      - secrets/oidc_hmac_secret
-      - secrets/reset_password_jwt_secret
-      - secrets/oidc_jwks.pem
-      - secrets/oidc-argocd
-      - secrets/oidc-grafana
-      - secrets/oidc-forgejo
-      - secrets/users_database.yml
+      - placeholders/session_secret
+      - placeholders/storage_encryption_key
+      - placeholders/oidc_hmac_secret
+      - placeholders/reset_password_jwt_secret
+      - placeholders/oidc_jwks.pem
+      - placeholders/oidc-argocd
+      - placeholders/oidc-grafana
+      - placeholders/oidc-forgejo
+      - placeholders/users_database.yml
     options:
       disableNameSuffixHash: true
