@@ -190,4 +190,4 @@ spec:
               kubernetes.io/metadata.name: auth
       ports:
         - protocol: TCP
-          port: 9091
+          port: 9000

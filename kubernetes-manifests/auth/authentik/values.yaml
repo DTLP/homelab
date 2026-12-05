@@ -1,0 +1,78 @@
+global:
+  image:
+    repository: ghcr.io/goauthentik/server
+    tag: "2026.11.0"
+    digest: "sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398"
+  env:
+    - name: AUTHENTIK_WEB__BASE_URL
+      value: https://auth.dtlp.cc
+    - name: AUTHENTIK_POSTGRESQL__HOST
+      value: authentik-postgresql
+    - name: AUTHENTIK_POSTGRESQL__NAME
+      value: authentik
+    - name: AUTHENTIK_POSTGRESQL__USER
+      value: authentik
+    - name: AUTHENTIK_POSTGRESQL__PORT
+      value: "5432"
+    - name: AUTHENTIK_BOOTSTRAP_EMAIL
+      value: akadmin@dtlp.cc
+
+authentik:
+  secret_key: ""
+  existingSecret:
+    secretName: authentik
+  log_level: info
+  error_reporting:
+    enabled: false
+
+server:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "2"
+      memory: 1Gi
+  startupProbe:
+    failureThreshold: 180
+
+worker:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      cpu: "2"
+      memory: 1Gi
+  startupProbe:
+    failureThreshold: 180
+
+postgresql:
+  enabled: true
+  image:
+    digest: "sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f"
+  auth:
+    username: authentik
+    database: authentik
+    existingSecret: authentik-postgresql
+  primary:
+    persistence:
+      enabled: true
+      storageClass: longhorn
+      size: 5Gi
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+serviceAccount:
+  create: false
+
+blueprints:
+  configMaps:
+    - authentik-blueprints
