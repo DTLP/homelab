@@ -430,6 +430,37 @@ by the local `kubectl`, which the agents can call directly.
 agent would have to use the raw Grafana API; Kubernetes needs no MCP because
 `kubectl` already covers it.
 
+## Identity
+
+### authentik, with Authelia archived
+
+**Decision.** Run SSO on authentik at `auth.dtlp.cc`. Grafana and ArgoCD
+authenticate through it. Authelia was the first implementation and is archived
+under `archive/authelia`; it no longer runs in the cluster.
+
+**Why.** authentik provides the directory the lab was missing: users, groups,
+OIDC clients, an admin UI, and blueprints that recreate the configuration from
+Git. `akadmin` is the only superuser. `dl` is a normal user in
+`homelab-admins`, and each application maps that group to its own admin role:
+Grafana through `role_attribute_path`, ArgoCD through `argocd-rbac-cm`. Authelia
+was the cheaper first step and proved the shape of the problem, but it is
+YAML-only and has no directory UI, so keeping it would not have exercised the
+prod-like target.
+
+**State.** Grafana and ArgoCD use authentik OIDC. Forgejo keeps its local
+account. The forward-auth-only UIs — Prometheus, Alertmanager and the registry
+browsers — stay on basic auth or LAN-only access. Local admin logins remain the
+break-glass path.
+
+**Tradeoff.** authentik runs a server, a worker and PostgreSQL, and uses about
+0.55 GiB of RAM and 0.1 CPU at steady state, with a 2 GiB volume for a database
+that holds about 250 MiB. Authelia was one Go process with a 1 Gi SQLite file.
+The extra footprint buys groups, blueprints and an admin UI, which is the point
+of the prod-like target.
+
+**Revisit if.** The memory, disk or operational cost outweighs the directory
+features, in which case Authelia still fits the lab.
+
 ## Access and operation
 
 ### One wildcard certificate
