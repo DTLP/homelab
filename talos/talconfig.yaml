@@ -104,6 +104,7 @@ controlPlane:
     - patches/user-namespaces-apiserver.yaml
     - patches/etcd-metrics.yaml
     - patches/registry-mirror.yaml
+    - patches/image-gc.yaml
   ingressFirewall:
     defaultAction: accept
     rules:
@@ -126,6 +127,7 @@ worker:
     - patches/user-namespaces.yaml
     - patches/registry-mirror.yaml
     - patches/longhorn.yaml
+    - patches/image-gc.yaml
   schematic:
     customization:
       systemExtensions:
