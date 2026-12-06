@@ -10,6 +10,8 @@ spec:
   routes:
     - kind: Rule
       match: Host(`prometheus.dtlp.cc`)
+      middlewares:
+        - name: prometheus-forward-auth
       services:
         - name: prometheus
           kind: Service

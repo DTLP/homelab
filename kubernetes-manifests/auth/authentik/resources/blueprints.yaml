@@ -81,3 +81,27 @@ entries:
       provider: !Find [authentik_providers_oauth2.oauth2provider, [name, ArgoCD]]
       meta_launch_url: https://argocd.dtlp.cc
       policy_engine_mode: any
+  - model: authentik_providers_proxy.proxyprovider
+    identifiers:
+      name: Prometheus
+    attrs:
+      name: Prometheus
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      external_host: https://prometheus.dtlp.cc
+      mode: forward_single
+  - model: authentik_core.application
+    identifiers:
+      slug: prometheus
+    attrs:
+      name: Prometheus
+      slug: prometheus
+      provider: !Find [authentik_providers_proxy.proxyprovider, [name, Prometheus]]
+      meta_launch_url: https://prometheus.dtlp.cc
+      policy_engine_mode: any
+  - model: authentik_outposts.outpost
+    identifiers:
+      name: authentik Embedded Outpost
+    attrs:
+      providers:
+        - !Find [authentik_providers_proxy.proxyprovider, [name, Prometheus]]
