@@ -10,6 +10,8 @@ spec:
   routes:
     - kind: Rule
       match: Host(`terraform-applier.dtlp.cc`)
+      middlewares:
+        - name: terraform-applier-forward-auth
       services:
         - name: terraform-applier
           kind: Service

@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - argocd-app.yaml
   - network-policies.yaml
+  - terraform-applier-forward-auth.yaml
   - tf-applier-ingress.yaml
 
   - github.com/utilitywarehouse/terraform-applier//manifests/base/namespaced?ref=v2.7.0

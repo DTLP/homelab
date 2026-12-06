@@ -135,6 +135,24 @@ entries:
       provider: !Find [authentik_providers_proxy.proxyprovider, [name, Traefik]]
       meta_launch_url: https://traefik.dtlp.cc
       policy_engine_mode: any
+  - model: authentik_providers_proxy.proxyprovider
+    identifiers:
+      name: Terraform Applier
+    attrs:
+      name: Terraform Applier
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      external_host: https://terraform-applier.dtlp.cc
+      mode: forward_single
+  - model: authentik_core.application
+    identifiers:
+      slug: terraform-applier
+    attrs:
+      name: Terraform Applier
+      slug: terraform-applier
+      provider: !Find [authentik_providers_proxy.proxyprovider, [name, Terraform Applier]]
+      meta_launch_url: https://terraform-applier.dtlp.cc
+      policy_engine_mode: any
   - model: authentik_outposts.outpost
     identifiers:
       name: authentik Embedded Outpost
@@ -143,3 +161,4 @@ entries:
         - !Find [authentik_providers_proxy.proxyprovider, [name, Alertmanager]]
         - !Find [authentik_providers_proxy.proxyprovider, [name, Longhorn]]
         - !Find [authentik_providers_proxy.proxyprovider, [name, Traefik]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, Terraform Applier]]
