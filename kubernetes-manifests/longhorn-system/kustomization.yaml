@@ -5,6 +5,7 @@ resources:
   - argocd-app.yaml
   - ingress.yaml
   - limitrange.yaml
+  - longhorn-forward-auth.yaml
   - middleware.yaml
   - network-policies.yaml
   - upstream/longhorn.yaml

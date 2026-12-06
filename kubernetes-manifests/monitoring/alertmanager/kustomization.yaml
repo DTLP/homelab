@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - alertmanager.yaml
+  - alertmanager-forward-auth.yaml
   - alertmanager-ingress.yaml
   - alertmanager-pdb.yaml
   - alertmanager-service.yaml

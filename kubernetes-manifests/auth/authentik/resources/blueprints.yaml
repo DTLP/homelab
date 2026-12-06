@@ -99,9 +99,66 @@ entries:
       provider: !Find [authentik_providers_proxy.proxyprovider, [name, Prometheus]]
       meta_launch_url: https://prometheus.dtlp.cc
       policy_engine_mode: any
+  - model: authentik_providers_proxy.proxyprovider
+    identifiers:
+      name: Alertmanager
+    attrs:
+      name: Alertmanager
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      external_host: https://alertmanager.dtlp.cc
+      mode: forward_single
+  - model: authentik_core.application
+    identifiers:
+      slug: alertmanager
+    attrs:
+      name: Alertmanager
+      slug: alertmanager
+      provider: !Find [authentik_providers_proxy.proxyprovider, [name, Alertmanager]]
+      meta_launch_url: https://alertmanager.dtlp.cc
+      policy_engine_mode: any
+  - model: authentik_providers_proxy.proxyprovider
+    identifiers:
+      name: Longhorn
+    attrs:
+      name: Longhorn
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      external_host: https://longhorn.dtlp.cc
+      mode: forward_single
+  - model: authentik_core.application
+    identifiers:
+      slug: longhorn
+    attrs:
+      name: Longhorn
+      slug: longhorn
+      provider: !Find [authentik_providers_proxy.proxyprovider, [name, Longhorn]]
+      meta_launch_url: https://longhorn.dtlp.cc
+      policy_engine_mode: any
+  - model: authentik_providers_proxy.proxyprovider
+    identifiers:
+      name: Traefik
+    attrs:
+      name: Traefik
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      external_host: https://traefik.dtlp.cc
+      mode: forward_single
+  - model: authentik_core.application
+    identifiers:
+      slug: traefik
+    attrs:
+      name: Traefik
+      slug: traefik
+      provider: !Find [authentik_providers_proxy.proxyprovider, [name, Traefik]]
+      meta_launch_url: https://traefik.dtlp.cc
+      policy_engine_mode: any
   - model: authentik_outposts.outpost
     identifiers:
       name: authentik Embedded Outpost
     attrs:
       providers:
         - !Find [authentik_providers_proxy.proxyprovider, [name, Prometheus]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, Alertmanager]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, Longhorn]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, Traefik]]

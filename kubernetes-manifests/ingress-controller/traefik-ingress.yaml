@@ -11,28 +11,28 @@ spec:
     - kind: Rule
       match: Host(`private-ingress.dtlp.cc`) && PathPrefix(`/dashboard`)
       middlewares:
-        - name: traefik-dashboard-auth
+        - name: traefik-forward-auth
       services:
         - name: api@internal
           kind: TraefikService
     - kind: Rule
       match: Host(`private-ingress.dtlp.cc`) && PathPrefix(`/api`)
       middlewares:
-        - name: traefik-dashboard-auth
+        - name: traefik-forward-auth
       services:
         - name: api@internal
           kind: TraefikService
     - kind: Rule
       match: Host(`traefik.dtlp.cc`) && PathPrefix(`/dashboard`)
       middlewares:
-        - name: traefik-dashboard-auth
+        - name: traefik-forward-auth
       services:
         - name: api@internal
           kind: TraefikService
     - kind: Rule
       match: Host(`traefik.dtlp.cc`) && PathPrefix(`/api`)
       middlewares:
-        - name: traefik-dashboard-auth
+        - name: traefik-forward-auth
       services:
         - name: api@internal
           kind: TraefikService

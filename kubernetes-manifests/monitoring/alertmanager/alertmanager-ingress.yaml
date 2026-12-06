@@ -10,6 +10,8 @@ spec:
   routes:
     - kind: Rule
       match: Host(`alertmanager.dtlp.cc`)
+      middlewares:
+        - name: alertmanager-forward-auth
       services:
         - name: alertmanager
           kind: Service
