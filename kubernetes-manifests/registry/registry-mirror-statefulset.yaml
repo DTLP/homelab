@@ -55,7 +55,7 @@ spec:
             - name: storage
               mountPath: /var/lib/registry
         - name: cache-proxy
-          image: registry.dtlp.cc/library/registry-cache-proxy@sha256:d59bb2b035565a60fbb8a6fdd4757e64854e5c89cf580c1771c8ac6d2d1efbec # sha-926c3bce842d8556e8de03c552a0fedb88e3f4b3
+          image: registry.dtlp.cc/library/registry-cache-proxy@sha256:4435d7bdc152ffa05bac9726959a0cb9f2c3ab699818f191e2f507506c910b9f # sha-f1c8c0a
           ports:
             - name: cache-proxy
               containerPort: 8081
