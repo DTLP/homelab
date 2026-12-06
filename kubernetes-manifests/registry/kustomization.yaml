@@ -5,7 +5,6 @@ kind: Kustomization
 resources:
   - argocd-app.yaml
   - network-policies.yaml
-  - registry-browser-auth.yaml
   - registry-browser-ingress.yaml
   - registry-browser.yaml
   - registry-cache-proxy-service.yaml

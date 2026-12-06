@@ -10,8 +10,6 @@ spec:
   routes:
     - kind: Rule
       match: Host(`registry-browser.dtlp.cc`)
-      middlewares:
-        - name: registry-browser-auth
       services:
         - name: registry-browser
           kind: Service
