@@ -447,10 +447,10 @@ was the cheaper first step and proved the shape of the problem, but it is
 YAML-only and has no directory UI, so keeping it would not have exercised the
 prod-like target.
 
-**State.** Grafana and ArgoCD use authentik OIDC. Forgejo keeps its local
-account. The forward-auth-only UIs — Prometheus, Alertmanager and the registry
-browsers — stay on basic auth or LAN-only access. Local admin logins remain the
-break-glass path.
+**State.** Grafana and ArgoCD use authentik OIDC, and Alertmanager, Longhorn and
+the Traefik dashboard use forward auth. Prometheus and the registry browsers
+stay open on the LAN. Forgejo keeps its local account. Local admin logins
+remain the break-glass path.
 
 **Tradeoff.** authentik runs a server, a worker and PostgreSQL, and uses about
 0.55 GiB of RAM and 0.1 CPU at steady state, with a 2 GiB volume for a database
@@ -460,6 +460,21 @@ of the prod-like target.
 
 **Revisit if.** The memory, disk or operational cost outweighs the directory
 features, in which case Authelia still fits the lab.
+
+### Leave read-only dashboards open on the LAN
+
+**Decision.** Do not put authentik forward auth in front of Prometheus or the
+registry browsers. They stay reachable on the LAN without a login.
+
+**Why.** Both are read-only: Prometheus shows metrics Grafana already queries,
+and the registry browsers only list images. There is nothing to hide behind a
+login, and forward auth would break plain `curl` access for no gain.
+
+**Tradeoff.** Anyone on the LAN can read metrics and registry contents. The lab
+is LAN-only, so that matches the rest of the network.
+
+**Revisit if.** Either UI gains write actions or becomes reachable outside the
+LAN.
 
 ## Access and operation
 
