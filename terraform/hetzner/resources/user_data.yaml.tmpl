@@ -574,7 +574,7 @@ runcmd:
           retries: 15
 
       gerbil:
-        image: docker.io/fosrl/gerbil:1.6.0
+        image: docker.io/fosrl/gerbil:1.6.1
         container_name: gerbil
         restart: unless-stopped
         depends_on:
@@ -597,7 +597,7 @@ runcmd:
           - 8081:8081
 
       traefik:
-        image: docker.io/traefik:v3.8.1
+        image: docker.io/traefik:v3.8.2
         container_name: traefik
         restart: unless-stopped
         network_mode: service:gerbil
