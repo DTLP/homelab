@@ -9,7 +9,7 @@ resources:
   - argocd-voodoobox-rbac.yaml
   - network-policies.yaml
 
-  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.1/manifests/install.yaml
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.9/manifests/install.yaml
 
 patches:
   - path: argocd-cm-patch.yaml
