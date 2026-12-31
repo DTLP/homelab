@@ -18,7 +18,7 @@ variable "mailserver_hostname" {
 
 variable "docker_mailserver_version" {
   description = "Version tag of the docker-mailserver"
-  default     = "18.1.2"
+  default     = "18.1.3"
   type        = string
 }
 
